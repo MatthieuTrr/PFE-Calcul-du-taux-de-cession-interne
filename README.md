@@ -36,7 +36,11 @@ Calculer le TCI du **Livret A**, en procédant par étapes :
 ```
 .
 ├── src/                 # Code source du projet
-│   └── credit_lineaire.py   # Échéancier d'un crédit à taux fixe amortissable linéairement
+│   ├── credit_lineaire.py   # Échéancier d'un crédit à taux fixe amortissable linéairement
+│   ├── donnees.py           # Chargement Euribor (BCE) et swaps OIS EONIA (Bloomberg)
+│   ├── courbe_taux.py       # Courbe Euribor interpolée (1 à 12 mois)
+│   ├── courbe_zc.py         # Bootstrap OIS : courbe zéro-coupon et courbe forward (jusqu'à 20 ans)
+│   └── tci.py               # TCI par strates horizontales / verticales
 ├── data/                # Séries de données (voir « Données » ci-dessous)
 ├── notebooks/           # Explorations et graphiques
 ├── docs/                # Comptes rendus de réunion et présentations
@@ -76,6 +80,9 @@ Mois 3: CRD début = 33.33 €, Intérêts = 0.14 €, Mensualité = 33.47 €, 
 | Encours mensuels du Livret A | Modélisation de l'écoulement | Banque de France (Webstat) |
 | Taux du Livret A | Rémunération versée au client | Banque de France |
 | Euribor 1 mois | Taux de la part volatile | EMMI |
+| Swaps OIS EONIA 1 mois à 20 ans (`EUSWE*`), 2009 → 14/11/2013 | Courbe zéro-coupon et forward | Bloomberg (`data/bloomberg/`, archive `Donnees_BG_envoyees.7z`) |
+
+Les fichiers Bloomberg sont à extraire dans `data/bloomberg/` ; le notebook `notebooks/courbe_zc_forward_ois.ipynb` construit la courbe à la date la plus récente (14/11/2013).
 
 Les données Euribor sont soumises aux conditions d'utilisation d'EMMI. Elles ne sont pas redistribuées dans ce dépôt : chacun les télécharge depuis la source.
 
